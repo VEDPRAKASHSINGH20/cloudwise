@@ -1,0 +1,20 @@
+flowchart LR
+    User["User browser<br/>(laptop or phone)"]
+
+    subgraph Vercel["Vercel Hobby (free)"]
+        UI["Next.js pages<br/>React + Tailwind + Recharts"]
+        API["API routes (serverless functions)<br/>/health<br/>/api/estimate<br/>/api/scenarios"]
+        Logic["Business logic<br/>recommendationService<br/>costCalculator<br/>scalingSimulator"]
+    end
+
+    subgraph Neon["Neon Postgres (free)"]
+        DB[("scenarios table<br/>JSONB columns")]
+    end
+
+    GitHub["GitHub<br/>public repository"]
+
+    User -->|HTTPS| UI
+    UI -->|fetch JSON| API
+    API --> Logic
+    API -->|"@neondatabase/serverless<br/>DATABASE_URL"| DB
+    GitHub -->|"push triggers deploy"| Vercel
